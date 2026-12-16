@@ -88,7 +88,7 @@ func runProcess(
 	}
 	if telemetryRuntime != nil {
 		defer func() {
-			runErr = errors.Join(runErr, telemetryRuntime.Shutdown(context.Background()))
+			runErr = errors.Join(runErr, telemetryRuntime.Shutdown(context.Background())) //glippy:ignore-line context/no-background -- process shutdown after the run returns, when the run context may already be canceled
 		}()
 	}
 
@@ -142,7 +142,7 @@ func runProcess(
 		return err
 	}
 	defer func() {
-		runErr = errors.Join(runErr, pool.Shutdown(context.Background()))
+		runErr = errors.Join(runErr, pool.Shutdown(context.Background())) //glippy:ignore-line context/no-background -- process shutdown after the run returns, when the run context may already be canceled
 	}()
 	persistence, err := dependencies.buildPersistence(pool)
 	if err != nil {

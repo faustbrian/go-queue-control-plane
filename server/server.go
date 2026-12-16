@@ -95,7 +95,7 @@ func (server *Server) Run(ctx context.Context) error {
 	case err := <-served:
 		return err
 	case <-ctx.Done():
-		shutdownCtx, cancel := context.WithTimeout(context.Background(), server.shutdownTimeout)
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), server.shutdownTimeout) //glippy:ignore-line context/no-background -- graceful shutdown bounded by its configured timeout after the serve context is canceled
 		defer cancel()
 		shutdownErr := server.http.Shutdown(shutdownCtx)
 		if shutdownErr != nil {

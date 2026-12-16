@@ -224,7 +224,7 @@ func presentRetentionAudit(audit retentionAudit) (retentionAudit, bool) {
 
 func requireRetentionAudit(audit retentionAudit) retentionAudit {
 	if audit == nil {
-		panic("queue-control-plane: invalid checked retention audit")
+		panic("queue-control-plane: invalid checked retention audit") //glippy:ignore-line lifecycle/no-process-control -- invariant: callers only pass an audit they have already checked, so this panic marks a programming error
 	}
 
 	return audit

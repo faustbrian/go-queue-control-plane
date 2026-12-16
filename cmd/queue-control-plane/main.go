@@ -21,7 +21,7 @@ func main() {
 }
 
 func executeMain() int {
-	ctx, stop := processNotify(context.Background(), os.Interrupt, syscall.SIGTERM)
+	ctx, stop := processNotify(context.Background(), os.Interrupt, syscall.SIGTERM) //glippy:ignore-line context/no-background -- process entrypoint: main owns the root context
 	defer stop()
 
 	err := runProcess(ctx, processGetenv, processDependenciesFactory())
