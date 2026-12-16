@@ -69,7 +69,7 @@ func NewStaticAccess(keys []apikey.Entry, entries []acl.Entry) (*StaticAccess, e
 
 func must[T any](value T, err error) T {
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- must wraps only fixed package configuration after caller input is validated, so an error is a programming error
 	}
 
 	return value

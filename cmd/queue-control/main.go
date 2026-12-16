@@ -20,7 +20,7 @@ import (
 var processExit = os.Exit
 
 func main() {
-	processExit(run(context.Background(), os.Args[1:], os.Getenv, os.Stdout, os.Stderr, nil))
+	processExit(run(context.Background(), os.Args[1:], os.Getenv, os.Stdout, os.Stderr, nil)) //glippy:ignore-line context/no-background -- process entrypoint: main owns the root context
 }
 
 func run(

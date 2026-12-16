@@ -38,7 +38,7 @@ func executeRetention(
 		return err
 	}
 	defer func() {
-		resultErr = errors.Join(resultErr, pool.Shutdown(context.Background()))
+		resultErr = errors.Join(resultErr, pool.Shutdown(context.Background())) //glippy:ignore-line context/no-background -- process shutdown after the run returns, when the run context may already be canceled
 	}()
 	audit, err := buildAudit(pool)
 	if err != nil {

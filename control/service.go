@@ -246,7 +246,7 @@ func (s *Service) Execute(
 			TenantID: command.TenantID, Status: controlplane.CommandCanceled,
 			Failure: controlplane.FailureCanceled, CompletedAt: s.now(),
 		}
-		if completeErr := s.journal.Complete(context.WithoutCancel(ctx), result); completeErr != nil {
+		if completeErr := s.journal.Complete(context.WithoutCancel(ctx), result); completeErr != nil { //glippy:ignore-line context/no-background -- record the cancellation outcome in the journal after the caller is canceled
 			return result, errors.Join(err, completeErr)
 		}
 
