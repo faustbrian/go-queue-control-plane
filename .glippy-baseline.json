@@ -219,6 +219,13 @@
       "count": 2
     },
     {
+      "rule_id": "context/no-background",
+      "path": "cmd/queue-control-plane/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "c7ccc4330e780c7ca3f21dbc72f1b8fd3905622c5fd0e72e580f1dc0addb4cec",
+      "count": 1
+    },
+    {
       "rule_id": "redundant-bool-comparison",
       "path": "cmd/queue-control-plane/main_test.go",
       "message_key": "omit-comparison",
@@ -233,11 +240,39 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "cmd/queue-control-plane/process.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "bdb9a09b5ad138f72a9e5123973b21866713bc6cb8c1ec0a69f8f150cf03975a",
+      "count": 2
+    },
+    {
       "rule_id": "call-without-context",
       "path": "cmd/queue-control-plane/process_test.go",
       "message_key": "call-without-context",
       "source_fingerprint": "149177b17888b38ecaa01fb3771c20720012dfa830505de7cea04b1546630b25",
       "count": 2
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "cmd/queue-control-plane/retention.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "0225f1bfcf5a1949f9c771a55f2fdaa177ab39d4e646df1c7a3fc9daf59e2355",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "cmd/queue-control-plane/retention_runtime.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "4f04159bb3fbdaebf89c00b881bd728786d0196ed0f352a0249390b7edd5a60f",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "cmd/queue-control/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 1
     },
     {
       "rule_id": "missing-enum-switch-case",
@@ -258,6 +293,13 @@
       "path": "control/desired.go",
       "message_key": "missing-cases",
       "source_fingerprint": "b4943f252b403b094d39fd27d655f4ac3346958b584a030b7f781e50c3da20d2",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "control/service.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "dfebab6ad251ff09780c3a524777805b1eef1e9cbb44b36e33f8f5815cf1e880",
       "count": 1
     },
     {
@@ -324,6 +366,13 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "server/access.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "3cf5c47f67a7a35b29790eb521b0f3dcd35e3dd89759a03d17aaee4738606d9c",
+      "count": 1
+    },
+    {
       "rule_id": "call-without-context",
       "path": "server/access_test.go",
       "message_key": "call-without-context",
@@ -350,6 +399,13 @@
       "message_key": "call-without-context",
       "source_fingerprint": "e3532f6f79def14b1a1d2070636b7265aa7f18d475a0ed04489f420f1a5d012d",
       "count": 2
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "server/server.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "aa8bcb98bd9e4e103e83e4c8a1f6e2046912015136ac237481a500cf91beb8a6",
+      "count": 1
     },
     {
       "rule_id": "call-without-context",
