@@ -1,0 +1,411 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "adapters/kubernetes/resolver.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "833430554fde18487d369a0f14f7d0306b6c3a292a49784df2ddd055f7259a78",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/audit_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "e0ed6f068bedb540ab6d7a3e24719525e63255b65de933448da4136d0617c249",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/command_status_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "1298c65d21afbf629886a9b3151dad312ae45eca79944f44875831475ce5e638",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/command_status_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "967e55bfc0d7e6ab96385fe1f5ef145e8ae9b18e38ee16c3aac98a8bbd7e86f4",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "apihttp/desired_state.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "b66b65ebb7031413b8742de0fdf4c531e70bb68963f37f97b7e632a0f74a3edc",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/desired_state_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "c0f02f81f904745f841d4327129e63c85f9b4e9c4003aaff69e7b300a11faaec",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "162e883d842ecb47d0c072175ec6248285fea4fa6c9d51c16fd09810b7454c14",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "534530617cddc7a68378709ef1c96f6f87fbf4445a0db14678e31c760dd887dc",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "5acfc9546331a35465413f62e690842210029afcb4f9dde6ff850a2497eaf5d4",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "9adf5111574926a287da3a0ba9e9a26d9b19bcc0b5383ebc5b7a3844ad392b04",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "ae31df14c0184e106d50e8cc36155cfd73a7f9da8c8d9490105f54f43a64f747",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "b0e4dd817572fcde129a0823c91f004503e8bf98defff60a7aec3df89a489360",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/mutation_contract_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "379010b40cbcda49989d6e304ce3a7526d3c304d78d1952a9ff55a3d449b388e",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/mutation_contract_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "b5ab77c441d046d7db1b69f0f6417c967cbb04deedf26854e064af163ded62ed",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/queues_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "587fbc5b4d2a19c53fa9de5317e1dc8ee7e6abe1b643f21ebd0d04bada0a9dd1",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/rate_limit_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "008db82d1b7bedbfbd2f5667595b1dc71ef87d4ce89e1184c24e472f5cc8ee11",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/records_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "6785819cb41cfc8df6b8b2ef637d0d078aca0db733e7af37731639c665da302d",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "126dcf0f8914b0a9f5e4758423823ff115261b4cb2d43593f2034fff3b535d19",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "39ca5d7008879705845a239a7aee0fd8aa500a372cc14172081ae341d670854b",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "84c4de4a6e7f995c12c7356f876111ab2c8e75791213b1db65ef628f399d6f2f",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "b6652bb49d156522e7212c1170403055fb4de04faa76f887fe3217f9ad82eda7",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "d9de8063fc4bb8e7cfb341810d921d73e0db8bc00524f513c7c6bd48ed0e0e76",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "dbf632c164804f76182ccb850be097d263fb014e4518a1559366da4febb62bde",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/security_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "ea4b71e116b1a1f9f13d2b0c6236576e19c8d76436c7e28e6d1028fb6fbd7d88",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/transport_benchmark_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "2d4e4435afa5b7bb3386d085a9a7f03da07ff10ada89cad0bd832797a1b6a3cb",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/workers_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "0a99f193d12196325919f0f879d9940ad0ea19c56322165cb61ee2d330256355",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "apihttp/workloads_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "91beaceabb70bc5c395a1a055581ad1f7483dc74bd87945bd90425b26aed453f",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "client/desired_state.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "b66b65ebb7031413b8742de0fdf4c531e70bb68963f37f97b7e632a0f74a3edc",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "cmd/queue-control-plane/application.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "1cf7fd2fa264c2ade8d85e0added41a4f67fbfa0e6c7e73727262f70e5a50890",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "cmd/queue-control-plane/application_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "7c04bb112cad4395732c669a690f041a704937fa1c5b097e7f9d6b3a9ab841bb",
+      "count": 3
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "cmd/queue-control-plane/application_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "b1291379475ffb0c89c4b7641bea16617f36fb7ed100160526205b65ffce55b1",
+      "count": 2
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "cmd/queue-control-plane/main_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "4b69c14e590593830316532bf077dbdf51e50b90277f41d3c0bb4413de3dd153",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "cmd/queue-control-plane/mutation_contract_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "3ddf552a8bd3422f198571082d136d5d00e9d3a52c5f3c6b13a42790003cefd0",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "cmd/queue-control-plane/process_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "149177b17888b38ecaa01fb3771c20720012dfa830505de7cea04b1546630b25",
+      "count": 2
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "command.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "a6e3dfa9667c5d2ad1872dbcdb104fc097514ba0bd1016d7282318b055415b44",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "command.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "acf7df50e6d7da0316f9f16f6416c6aeb1db0f12651d5838ae68fcac3f125755",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "control/desired.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "b4943f252b403b094d39fd27d655f4ac3346958b584a030b7f781e50c3da20d2",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "control/service.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "dce5dc1540b1c794ee208695393f795fffd3265f1adf19000fd6db5df9e05738",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "control/service_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "3fa6ba973d3eaf4470b5b98b3310c2ff55fb0f2ffa7c6e81a93da361a6c4b628",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "control/service_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "9f21c1dc9af93166afbcba8f7dbfc26d3c45459427a800b2c311df592b908a1b",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "fleet/projection.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "5120d591a4109102d64b769697532e6240fe0e06b3b04f3e38a455ba5fa058a4",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "postgres/desired_store.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "6299d2af2acb871d2fd883dd1d54a647a05fe7dfe70079ff5c35514e7aa78945",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "postgres/journal.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "3a7f3f8f3c3b57d357fa45ce73a38df22c2bb894c067ad48ca04dd11fcad0220",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "postgres/journal.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "a4e6c1f951cb82b71e7d785f1c8097d1562aeee05152298f2c6e9373f7eaf4b9",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "postgres/sql_journal.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "103d8d53e8a76a7fb822896cee99392e254a49de185fa3414bd5e795c3452b51",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-map-key",
+      "path": "postgres/sql_journal_test.go",
+      "message_key": "missing-keys",
+      "source_fingerprint": "d68a5eb29ca94b3d598d1734e8113acfe02f2fb7f1dfb3710c6402f517895212",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/access_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "52bc938c0ea854f0207ffe1e817af103c09eca6acc776caea0a00d76a19e6051",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/access_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "a43e9edfc9d6473858f65acc245aac616160b0615375ed6894b6a23511be7b26",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "d0b1386331687ebf6812c89150371e9344da650ece79ab24159ec314aea82051",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/handler_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "e3532f6f79def14b1a1d2070636b7265aa7f18d475a0ed04489f420f1a5d012d",
+      "count": 2
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "241ca00301ce7afcf94653cfbd842d4d95502b7dadc3437d37fe22b0d6879a5b",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "24d13ef33cf2a31a2162679ade357020a74550fe73b724e86984b64b4cbf7c85",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "29957263f4da261360b29afb0c88085db32bfcbcb75df1f2c1a38e98c04ed526",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "2aba81481daa6d7d8d3872e72e52dc5c517c78866187315b4c9790a2295d4cf4",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "74483076fadd2e8b635d938c69abe071f79ac07902b5958fe8ca3e85c6f02bec",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "a0c23537b377cfe9d5377d755dd19bc0ade7574dd376de7768040d73c98b63e2",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "server/server_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "a661bf2e2b12645c80466ac76361628675ad3324ec438a97ad103a372704f7b5",
+      "count": 1
+    },
+    {
+      "rule_id": "call-without-context",
+      "path": "ui/ui_test.go",
+      "message_key": "call-without-context",
+      "source_fingerprint": "89cd751a03192a2a6c477d8ba62dfb84f8caf8fdf78a9af27e56f3b44fdcbe3d",
+      "count": 1
+    }
+  ]
+}
