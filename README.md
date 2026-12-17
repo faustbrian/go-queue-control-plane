@@ -144,10 +144,6 @@ migration runner before starting serving replicas.
 - [Security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
-For ecosystem-wide package selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Persistence and durability family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Development
 
 For standalone untagged tests:
@@ -156,13 +152,11 @@ For standalone untagged tests:
 GOWORK=off go test ./... -count=1 -timeout=3m
 ```
 
-`make check` and `make ci` are bounded public-verifier routes with the actual
-PostgreSQL, Redis, Valkey and integration-tag prerequisites. Both retain the
-cheap no-Go documentation boundary; hosted Required also needs that boundary
-to pass. Explicit `make check-full` retains full integration, disaster recovery,
-browser, benchmark and release-risk qualification. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for focused fuzzing, cancellation/shutdown
-checks, and fixture requirements.
+`scripts/check.sh` runs the same checks as CI, including the
+`integration`-tagged tests, which need PostgreSQL, Redis and Valkey through
+`TEST_DATABASE_URL`, `TEST_REDIS_ADDRESS` and `TEST_VALKEY_ADDRESS`; CI
+provides all three. See [CONTRIBUTING.md](CONTRIBUTING.md) for focused
+fuzzing, disaster recovery, browser tests and fixture requirements.
 
 The same server image supports a separate bounded retention-only Job. See [Deployment and configuration](docs/deployment.md) for
 their strict inputs and failure semantics. Retention verifies and advances the

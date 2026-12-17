@@ -37,13 +37,12 @@ authenticated managed-queue and rolling-protocol HTTP integration, real
 Redis 6.2.22 and Valkey 9.1.0 lifecycle/status integration through `queue`,
 including a concurrent retry/delete race with exactly one truthful winner,
 real Chromium CORS, preflight, CSRF, and defensive-header tests. The current
-shared workflow does not define a PostgreSQL 16/17/18 matrix or a
+workflow does not define a PostgreSQL 16/17/18 matrix or a
 multi-platform OCI build job. Full qualification also runs the
 eight 10,000-worker, 100,000-audit-event, maximum-page, maximum-payload,
 reconnect-storm, and backend-outage benchmarks with allocation budgets but
-without a noisy hosted-runner latency threshold. Ordinary PR, main and scheduled
-shared CI use bounded local verification plus the documentation boundary; use
-`make check-full` or the explicit release dry-run for these full campaigns.
+without a noisy hosted-runner latency threshold. CI does not run the
+benchmarks; run `scripts/benchmarks.sh` for them before a release.
 The configured integration path covers authenticated Redis Streams and
 Valkey Streams failure management, but
 not the remaining transport-level queue and failure load items above. The
@@ -78,37 +77,12 @@ the same pull request as every user-visible change. Before release, move
 Unreleased entries into a dated version section, verify upgrade and rollback
 guidance, and confirm `/version` reports the tag, commit, and RFC3339 build time.
 
-Install the checksum-qualified public `golib` v2.1.3 binary for the current platform
-from the [tooling release](https://github.com/faustbrian/go-library-tools/releases/tag/v2.1.3).
-For example, on macOS arm64:
-
-```sh
-TOOLING_VERSION=2.1.3
-TOOLING_ARCHIVE=golib_2.1.3_darwin_arm64.tar.gz
-TOOLING_DIR=$(mktemp -d)
-gh release download "v${TOOLING_VERSION}" \
-  --repo faustbrian/go-library-tools \
-  --pattern checksums.txt --pattern "$TOOLING_ARCHIVE" \
-  --dir "$TOOLING_DIR"
-TOOLING_CHECKSUMS_SHA256=$(awk '$1 == "tool_checksums_sha256:" { print $2 }' .golib.yaml)
-printf '%s  %s\n' "$TOOLING_CHECKSUMS_SHA256" "$TOOLING_DIR/checksums.txt" | shasum -a 256 --check
-awk -v archive="$TOOLING_ARCHIVE" '$2 == archive { print }' \
-  "$TOOLING_DIR/checksums.txt" | \
-  (cd "$TOOLING_DIR" && shasum -a 256 --check)
-tar -xzf "$TOOLING_DIR/$TOOLING_ARCHIVE" -C "$TOOLING_DIR" golib
-export PATH="$TOOLING_DIR:$PATH"
-golib --version
-```
-
-Choose the next semantic version and update the module `version` in
-`modules.json` and the changelog. Fetch current remote tags with
-`git fetch --tags origin`, then run `golib release check` and
-`golib release dry-run` from the repository root. The dry-run rejects an
-existing fetched tag. These commands validate release metadata, the module
-archive, clean consumer resolution, and the complete repository contract.
-Neither command publishes; publication is a separate operation bound to the
-reviewed commit and versioned, checksum-bound release assets. Remove the
-task-owned tooling download directory after qualification is finished.
+Choose the next semantic version and update the changelog. Fetch current
+remote tags with `git fetch --tags origin`, then run `scripts/check.sh` and
+`API_BASE=<previous release tag> scripts/check.sh api` from the repository
+root; an incompatible API change needs a new major module path. Neither
+command publishes; publication is a separate operation bound to the reviewed
+commit and versioned, checksum-bound release assets.
 
 For `v1.0.0`, download every asset into an empty directory, check the release's
 signed checksum manifest, and verify every listed payload:

@@ -5,51 +5,197 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
-    inputs:
-      release_dry_run:
-        description: Run the stable release dry-run for every releasable module
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: read
-  security-events: write
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  docs-boundary:
-    name: Documentation boundary
+  check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    permissions:
-      contents: read
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:18.4-alpine
+        env:
+          POSTGRES_USER: control_plane_test
+          POSTGRES_PASSWORD: control_plane_test
+          POSTGRES_DB: control_plane_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U control_plane_test -d control_plane_test"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+      redis:
+        image: redis:8.6.4-alpine
+        ports: ['6380:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+      valkey:
+        image: valkey/valkey:9.1.0-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "valkey-cli ping"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://control_plane_test:control_plane_test@127.0.0.1:5432/control_plane_test?sslmode=disable
+      TEST_REDIS_ADDRESS: 127.0.0.1:6380
+      TEST_VALKEY_ADDRESS: 127.0.0.1:6379
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Validate documentation boundaries without Go
-        run: bash scripts/check-docs.sh --local
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+      # Runs the integration-tagged tests too; the postgres package's
+      # TestMain gives them a fresh database on the service.
+      - run: scripts/check.sh
+      - name: PostgreSQL integration and retention job
+        run: scripts/integration-postgres.sh
+      - name: PostgreSQL disaster recovery
+        # Starts its own source and restore containers with docker run.
+        env:
+          POSTGRES_TEST_IMAGE: postgres:18.4-alpine
+        run: scripts/disaster-recovery-postgres.sh
+      - name: Documentation check
+        run: |
+          scripts/check-docs.sh
+          python3 scripts/test-check-docs.py
+      - name: Fuzz smoke
+        run: |
+          for target in FuzzCommandHandlerFailsClosed FuzzRecordHandlerFailsClosed FuzzQueueHandlerFailsClosed; do
+            go test -run='^$' -fuzz="^${target}\$" -fuzztime=10000x -timeout=2m ./apihttp
+          done
 
-  ci:
-    uses: faustbrian/go-library-tools/.github/workflows/library-ci.yml@2e4cbadf9ff46cd170548f9374eeecb19b898749 # v2.13.0
-    with:
-      tooling_sha: 2e4cbadf9ff46cd170548f9374eeecb19b898749
-      source_bootstrap: false
-      source_documentation: check
-      public_dependencies: true
-      release_dry_run: ${{ inputs.release_dry_run || false }}
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Browser lint and tests
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/playwright
+        run: |
+          npm --prefix _browser ci --ignore-scripts --no-audit --no-fund
+          _browser/node_modules/.bin/playwright install --with-deps chromium
+          npm --prefix _browser run check:browser
+          npm --prefix _browser run test:browser
 
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+      - name: gitleaks
+        env:
+          GOWORK: 'off'
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          # Scan only the new commits when the base is known and reachable;
+          # otherwise scan the full history.
+          range=()
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            range=(--log-opts="$BASE..HEAD")
+          fi
+          go tool -modfile=tools/go.mod gitleaks git --config=.gitleaks.toml --redact --no-banner "${range[@]}" .
+
+  api:
+    # A pull request whose title marks a breaking change (for example
+    # "feat!: ...") skips the comparison, for a planned major version. The
+    # title is read when CI runs, so set it before pushing; editing it later
+    # takes effect on the next push.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+      - env:
+          API_BASE: ${{ github.event.pull_request.base.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" =~ ^[a-z]+(\([^\)]*\))?!: ]]; then
+            echo "breaking change declared in the title; skipping the API comparison"
+            exit 0
+          fi
+          scripts/check.sh api
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          fail-on-severity: low
+          license-check: true
+          vulnerability-check: true
+
+  codeql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: .go-version
+      - uses: github/codeql-action/init@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4
+        with:
+          languages: go
+          build-mode: manual
+          queries: security-extended,security-and-quality
+      - run: scripts/check.sh build
+      - uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4
+
+  # The branch ruleset requires this one check, so jobs can change without
+  # touching the ruleset. Skipped jobs (api and dependency-review outside pull
+  # requests) count as passing.
   required:
     name: Required
     if: always()
-    needs: [ci, docs-boundary]
+    needs: [check, browser, secrets, api, dependency-review, codeql]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Require shared workflow
-        env:
-          CI_RESULT: ${{ needs.ci.result }}
-          DOCS_RESULT: ${{ needs.docs-boundary.result }}
-        run: test "${CI_RESULT}" = success && test "${DOCS_RESULT}" = success
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [[ "$result" != success && "$result" != skipped ]]; then
+              echo "a required job finished as $result" >&2
+              exit 1
+            fi
+          done
