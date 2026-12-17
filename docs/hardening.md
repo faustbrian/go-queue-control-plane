@@ -110,9 +110,9 @@ that ingress; unsafe cookie requests still encounter the API's CSRF boundary.
 | PostgreSQL saturation | Admission fails before transaction work or dispatch | `postgres.TestPostgresTransactionRunnerFailsClosedWhenPoolIsSaturated` |
 | Valkey loss | Dispatch becomes explicit unknown; no direct fallback or raw backend mutation exists | dispatcher failure tests and package dependency checks |
 | Browser response and workflow | Browser consumes only bounded API pages, replaces results, and exposes no unbounded client cache | Chromium UI suite |
-| Backup and restore | Commands, desired state, audit events, anchors, and migrations restore as one recovery unit | `make -f verification/package.mk disaster-recovery-postgres` |
+| Backup and restore | Commands, desired state, audit events, anchors, and migrations restore as one recovery unit | `scripts/disaster-recovery-postgres.sh` |
 
-`make -f verification/package.mk benchmarks` executes the 10,000-worker, 100,000-audit-event, maximum
+`scripts/benchmarks.sh` executes the 10,000-worker, 100,000-audit-event, maximum
 queue-page, and maximum record-page workloads. Performance comparisons must use
 a controlled runner; hosted smoke execution proves that the bounded fixtures
 remain runnable, not that shared-runner latency is stable.
@@ -194,18 +194,16 @@ A release candidate is blocked unless all of the following are green for the
 exact pushed commit:
 
 ```sh
-make check-full
-golib release dry-run --module .
+scripts/check.sh
+API_BASE=<previous release tag> scripts/check.sh api
+scripts/benchmarks.sh
 ```
 
-The selected gates and commands are owned by `modules.json`, `.golib.yaml`,
-and the checksum-pinned CLI. Ordinary PR, main and scheduled shared CI run
-bounded local verification with the documentation boundary, repository contract
-and CodeQL checks. The explicit full command and selected release dry-run retain
-the full module contract. Configured full test operations run real PostgreSQL,
-Redis and Valkey, disaster recovery, and Chromium through
-`verification/package.mk`. The PostgreSQL scripts default to `postgres:18-alpine`;
-the current workflow does not define a PostgreSQL 16/17/18 matrix or a
+CI runs the same checks on every pull request, on main and on a weekly
+schedule, with CodeQL and secret scanning. Its check job runs real
+PostgreSQL, Redis and Valkey, the retention job and disaster recovery; a
+separate job runs the Chromium browser suite. The PostgreSQL scripts default
+to `postgres:18-alpine`; the current workflow does not define a PostgreSQL 16/17/18 matrix or a
 multi-platform container-build job. Release rehearsal
 [`36846457647`](https://github.com/faustbrian/go-queue-control-plane/actions/runs/36846457647)
 passed the configured operations for published v2.0.1 source `6da9d0a2`.

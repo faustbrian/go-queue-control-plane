@@ -26,7 +26,7 @@ Fixture construction is outside each timed loop. Every benchmark asserts the
 functional result during measurement. Run five single-core samples with:
 
 ```sh
-make -f verification/package.mk benchmarks
+scripts/benchmarks.sh
 ```
 
 Set `BENCH_COUNT` to change sample count and `GOMAXPROCS` to study controlled

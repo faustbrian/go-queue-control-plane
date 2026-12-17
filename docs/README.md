@@ -4,11 +4,6 @@
 
 Use this index to choose the detailed guide for your task.
 
-## Ecosystem navigation
-
-See the [versioned Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md) for package
-selection, explicit ownership, and compatibility guidance.
-
 ## Additional guides and reference
 
 - [HTTP API reference](api.md)
@@ -24,5 +19,4 @@ selection, explicit ownership, and compatibility guidance.
 - [Performance and load benchmarks](performance.md)
 - [Release process](releasing.md)
 - [Security, authorization, and privacy](security.md)
-- [Source documentation audit](source-documentation-audit.md)
 - [Embedded web UI guide](ui.md)
