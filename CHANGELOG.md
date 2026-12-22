@@ -6,6 +6,8 @@ Versioning.
 
 ## Unreleased
 
+## 7.0.0 - 2026-12-22
+
 ### Changed
 
 - Move the module to `github.com/faustbrian/go-queue-control-plane/v7` and
