@@ -9,7 +9,7 @@ data-plane transport exists; that does not make the operation operational.
 ## Current production wiring
 
 Current source is the `/v7` module with Authentication v3, Authorization v5,
-Identifier v2, Queue v2, PostgreSQL v3, Migrations v5 and Telemetry v4. Confirm
+Identifier v3, Queue v2, PostgreSQL v3, Migrations v5 and Telemetry v4. Confirm
 the version in
 [Releases](https://github.com/faustbrian/go-queue-control-plane/releases)
 before adoption; see the

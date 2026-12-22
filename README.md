@@ -30,14 +30,14 @@ also consume durable desired state through the typed client. See
 ## Install
 
 The current major is `/v7`. It moves to Migrations v5 and Authorization v5
-alongside Authentication v3, Identifier v2, Queue v2, PostgreSQL v3 and
+alongside Authentication v3, Identifier v3, Queue v2, PostgreSQL v3 and
 Telemetry v4; see the
 [v7 migration guide](COMPATIBILITY.md#queue-control-plane-v7-migration):
 
 ```sh
-go get github.com/faustbrian/go-queue-control-plane/v7@v7.0.0
-go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control-plane@v7.0.0
-go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control@v7.0.0
+go get github.com/faustbrian/go-queue-control-plane/v7@v7.0.1
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control-plane@v7.0.1
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control@v7.0.1
 ```
 
 Earlier majors remain published at their own module paths but receive no
