@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/fleet"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/fleet"
 	queue "github.com/faustbrian/go-queue/v2/management"
 )
 

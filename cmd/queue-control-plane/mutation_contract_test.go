@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	"github.com/faustbrian/go-queue-control-plane/v6/dataplane"
-	controlpostgres "github.com/faustbrian/go-queue-control-plane/v6/postgres"
-	"github.com/faustbrian/go-queue-control-plane/v6/server"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/faustbrian/go-queue-control-plane/v7/dataplane"
+	controlpostgres "github.com/faustbrian/go-queue-control-plane/v7/postgres"
+	"github.com/faustbrian/go-queue-control-plane/v7/server"
 	queue "github.com/faustbrian/go-queue/v2/management"
 )
 

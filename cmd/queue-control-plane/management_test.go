@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	"github.com/faustbrian/go-queue-control-plane/v6/dataplane"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/faustbrian/go-queue-control-plane/v7/dataplane"
 	queue "github.com/faustbrian/go-queue/v2/management"
 )
 

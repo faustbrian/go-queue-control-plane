@@ -17,9 +17,34 @@ Specification-backed modules MUST NOT diverge from their declared standards.
 Ambiguities require documented decisions and stable tests. Deprecated APIs
 follow [`DEPRECATION.md`](DEPRECATION.md).
 
+## Queue control plane v7 migration
+
+The current major is `github.com/faustbrian/go-queue-control-plane/v7`. Move all
+control-plane imports together to `/v7`, move go-migrations to `/v5` and
+go-authorization to `/v5` with them. `postgres.MigrationSource()` now returns
+a go-migrations v5 `migrations.Source`, and the server and `authz` options
+take Authorization v5 `acl.Entry` and `authorization.SubjectKind` values; no
+other exported API changes.
+
+go-migrations v5 drives PostgreSQL through pgx, so build the migration backend
+from a dedicated `*pgxpool.Pool` instead of a `*sql.DB`:
+
+```go
+// v6, go-migrations v4
+backend, err := migrationpostgres.New(database) // database is a *sql.DB
+
+// v7, go-migrations v5
+backend, err := migrationpostgres.New(pool) // pool is a *pgxpool.Pool
+```
+
+The runner releases every session it leases before it returns; close the pool
+after that. SQL history, versions, names and checksums are unchanged, so a
+database a v6 deployment migrated with go-migrations v4 needs no ledger work:
+the v5 runner finds every migration applied and changes nothing.
+
 ## Queue control plane v6 migration
 
-The current major is `github.com/faustbrian/go-queue-control-plane/v6`. Move all
+Version 6 selected `github.com/faustbrian/go-queue-control-plane/v6`. Move all
 control-plane imports together to `/v6` and move go-authentication to `/v3`,
 go-authorization to `/v4` and go-identifier to `/v2` with them: the server
 options take Authentication v3 `apikey.Entry` values and Authorization v4

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
 	goqueue "github.com/faustbrian/go-queue/v2"
 	redisstream "github.com/faustbrian/go-queue/v2/adapters/redisstream"
 	"github.com/faustbrian/go-queue/v2/core"

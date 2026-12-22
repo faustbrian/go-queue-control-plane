@@ -125,7 +125,8 @@ the versioned command and backend behavior.
 ## PostgreSQL migrations
 
 The server does not apply schema migrations. The deploying application owns
-them: add `postgres.MigrationSource()` to its go-migrations v4 runner (or fold
+them: add `postgres.MigrationSource()` to its go-migrations v5 runner, built on
+a dedicated `*pgxpool.Pool` (or fold
 the embedded SQL into its own ledger, as Postal does) and apply it before
 starting serving instances. The process refuses to start, with exit status 1
 and before opening a pool or listener, when the removed
@@ -137,8 +138,10 @@ go-migrations `public.go_schema_migrations` ledger, which the v4 runner does
 not read. Before the first v4 run, stop every earlier server and migrate-only
 Job, then complete the go-migrations
 [ledger name upgrade](https://github.com/faustbrian/go-migrations/blob/v4.0.0/docs/operations.md#ledger-name-upgrade) so the recorded versions and their checksums
-are found in `public.migrations`. Running the v4 runner against an unaligned
-database fails at the first migration because its tables already exist.
+are found in `public.migrations`. Running the v4 or v5 runner against an unaligned
+database fails at the first migration because its tables already exist. A
+database already migrated by a go-migrations v4 runner needs no further ledger
+work for v5.
 
 ## Audit retention Job
 

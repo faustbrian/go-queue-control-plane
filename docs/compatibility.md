@@ -8,12 +8,12 @@ data-plane transport exists; that does not make the operation operational.
 
 ## Current production wiring
 
-Current source is the `/v6` module with Authentication v3, Authorization v4,
-Identifier v2, Queue v2, PostgreSQL v3, Migrations v4 and Telemetry v4. Confirm
+Current source is the `/v7` module with Authentication v3, Authorization v5,
+Identifier v2, Queue v2, PostgreSQL v3, Migrations v5 and Telemetry v4. Confirm
 the version in
 [Releases](https://github.com/faustbrian/go-queue-control-plane/releases)
 before adoption; see the
-[v6 migration guide](../COMPATIBILITY.md#queue-control-plane-v6-migration).
+[v7 migration guide](../COMPATIBILITY.md#queue-control-plane-v7-migration).
 SQL history, checksums, the HTTP protocol and caller-owned resources are
 unchanged; the deploying application now owns migration execution.
 

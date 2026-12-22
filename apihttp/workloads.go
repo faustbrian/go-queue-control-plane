@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	authentication "github.com/faustbrian/go-authentication/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	controlkubernetes "github.com/faustbrian/go-queue-control-plane/v6/adapters/kubernetes"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	controlkubernetes "github.com/faustbrian/go-queue-control-plane/v7/adapters/kubernetes"
 )
 
 const defaultWorkloadPageSize int64 = 100

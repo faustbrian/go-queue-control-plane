@@ -10,8 +10,8 @@ import (
 	"time"
 
 	gopostgres "github.com/faustbrian/go-postgres/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	controlpostgres "github.com/faustbrian/go-queue-control-plane/v6/postgres"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	controlpostgres "github.com/faustbrian/go-queue-control-plane/v7/postgres"
 )
 
 // A real row lock causes cooperative completion timeout before result/audit

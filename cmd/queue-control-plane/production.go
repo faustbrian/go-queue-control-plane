@@ -7,10 +7,10 @@ import (
 	"time"
 
 	gopostgres "github.com/faustbrian/go-postgres/v3"
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	controlpostgres "github.com/faustbrian/go-queue-control-plane/v6/postgres"
-	"github.com/faustbrian/go-queue-control-plane/v6/server"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	controlpostgres "github.com/faustbrian/go-queue-control-plane/v7/postgres"
+	"github.com/faustbrian/go-queue-control-plane/v7/server"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

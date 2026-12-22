@@ -6,6 +6,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"os"
 	"sync"
 	"testing"
@@ -13,9 +14,9 @@ import (
 
 	identifierulid "github.com/faustbrian/go-identifier/v2/ulid"
 	gopostgres "github.com/faustbrian/go-postgres/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	controlpostgres "github.com/faustbrian/go-queue-control-plane/v6/postgres"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	controlpostgres "github.com/faustbrian/go-queue-control-plane/v7/postgres"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	_ "github.com/jackc/pgx/v5/stdlib"
@@ -478,13 +479,13 @@ func TestPostgresRetentionJobResultIntegration(t *testing.T) {
 }
 
 func migrateIntegrationDatabase(ctx context.Context, dsn string) error {
-	database, err := sql.Open("pgx", dsn)
+	pool, err := pgxpool.New(ctx, dsn)
 	if err != nil {
 		return err
 	}
-	defer database.Close()
+	defer pool.Close()
 
-	runner, err := controlpostgres.NewMigrationRunner(database)
+	runner, err := controlpostgres.NewMigrationRunner(pool)
 	if err != nil {
 		return err
 	}
@@ -501,6 +502,9 @@ func migrateIntegrationDatabase(ctx context.Context, dsn string) error {
 	}
 	if len(second.Records()) != 0 {
 		return errors.New("integration: migration rerun was not idempotent")
+	}
+	if leased := pool.Stat().AcquiredConns(); leased != 0 {
+		return fmt.Errorf("integration: %d migration sessions still leased after Up", leased)
 	}
 
 	return nil

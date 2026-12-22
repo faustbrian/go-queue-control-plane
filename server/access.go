@@ -4,9 +4,9 @@ import (
 	authentication "github.com/faustbrian/go-authentication/v3"
 	authhttp "github.com/faustbrian/go-authentication/v3/adapters/http"
 	"github.com/faustbrian/go-authentication/v3/apikey"
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/acl"
-	controlauthz "github.com/faustbrian/go-queue-control-plane/v6/authz"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/acl"
+	controlauthz "github.com/faustbrian/go-queue-control-plane/v7/authz"
 )
 
 const (

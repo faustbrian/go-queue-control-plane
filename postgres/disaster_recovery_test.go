@@ -4,17 +4,16 @@ package postgres_test
 
 import (
 	"context"
-	"database/sql"
 	"os"
 	"testing"
 	"time"
 
 	gopostgres "github.com/faustbrian/go-postgres/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	"github.com/faustbrian/go-queue-control-plane/v6/history"
-	controlpostgres "github.com/faustbrian/go-queue-control-plane/v6/postgres"
-	_ "github.com/jackc/pgx/v5/stdlib"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/faustbrian/go-queue-control-plane/v7/history"
+	controlpostgres "github.com/faustbrian/go-queue-control-plane/v7/postgres"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func TestPostgresDisasterRecoveryIntegration(t *testing.T) {
@@ -25,12 +24,12 @@ func TestPostgresDisasterRecoveryIntegration(t *testing.T) {
 		t.Fatal("RESTORED_DATABASE_URL is required for disaster-recovery tests")
 	}
 
-	database, err := sql.Open("pgx", dsn)
+	migrationPool, err := pgxpool.New(ctx, dsn)
 	if err != nil {
-		t.Fatalf("open restored migration database: %v", err)
+		t.Fatalf("open restored migration pool: %v", err)
 	}
-	defer database.Close()
-	runner, err := controlpostgres.NewMigrationRunner(database)
+	defer migrationPool.Close()
+	runner, err := controlpostgres.NewMigrationRunner(migrationPool)
 	if err != nil {
 		t.Fatalf("build restored migration runner: %v", err)
 	}

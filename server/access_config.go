@@ -10,8 +10,8 @@ import (
 
 	authentication "github.com/faustbrian/go-authentication/v3"
 	"github.com/faustbrian/go-authentication/v3/apikey"
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/acl"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/acl"
 )
 
 // ErrInvalidAccessDocument is a secret-safe static access configuration error.

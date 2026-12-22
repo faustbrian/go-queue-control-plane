@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	"github.com/faustbrian/go-queue-control-plane/v6/dataplane"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/faustbrian/go-queue-control-plane/v7/dataplane"
 	queue "github.com/faustbrian/go-queue/v2/management"
 	"github.com/faustbrian/go-queue/v2/managementhttp"
 )

@@ -8,7 +8,7 @@ import (
 	"time"
 
 	authentication "github.com/faustbrian/go-authentication/v3"
-	"github.com/faustbrian/go-queue-control-plane/v6/fleet"
+	"github.com/faustbrian/go-queue-control-plane/v7/fleet"
 )
 
 // BenchmarkWorkerAPIThousandWorkerMaximumPage measures in-process authenticated

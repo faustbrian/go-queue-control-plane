@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
-	controlui "github.com/faustbrian/go-queue-control-plane/v6/ui"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
+	controlui "github.com/faustbrian/go-queue-control-plane/v7/ui"
 )
 
 const (

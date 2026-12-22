@@ -4,7 +4,6 @@ package postgres
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"os"
 	"os/exec"
@@ -14,9 +13,9 @@ import (
 	"time"
 
 	gopostgres "github.com/faustbrian/go-postgres/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	_ "github.com/jackc/pgx/v5/stdlib"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 const processDeathPhaseEnvironment = "GO_QUEUE_CONTROL_PROCESS_DEATH_PHASE"
@@ -359,12 +358,12 @@ func processDeathCommand(tenant string) controlplane.Command {
 }
 
 func migrateProcessDeathDatabase(ctx context.Context, dsn string) error {
-	database, err := sql.Open("pgx", dsn)
+	pool, err := pgxpool.New(ctx, dsn)
 	if err != nil {
 		return err
 	}
-	defer database.Close()
-	runner, err := NewMigrationRunner(database)
+	defer pool.Close()
+	runner, err := NewMigrationRunner(pool)
 	if err != nil {
 		return err
 	}

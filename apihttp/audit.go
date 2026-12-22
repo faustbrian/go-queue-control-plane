@@ -8,8 +8,8 @@ import (
 	"time"
 
 	authentication "github.com/faustbrian/go-authentication/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/history"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/history"
 )
 
 const (
