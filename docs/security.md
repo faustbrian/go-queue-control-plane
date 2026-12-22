@@ -5,7 +5,7 @@
 ## Version and source applicability
 
 This model describes the current `/v7` source, which composes Authentication
-v3, Authorization v5, Identifier v2, Queue v2, PostgreSQL v3, Migrations v5 and
+v3, Authorization v5, Identifier v3, Queue v2, PostgreSQL v3, Migrations v5 and
 Telemetry v4 and leaves schema migration to the deploying application. Published earlier majors keep their
 own models at their release tags; see the
 [supported-version policy](../SECURITY.md) and the
