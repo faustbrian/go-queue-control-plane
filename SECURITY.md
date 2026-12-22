@@ -4,7 +4,8 @@
 
 | Release line | Status | End of support |
 | --- | --- | --- |
-| `v6.x` | Supported; first release `v6.0.0` | Not scheduled |
+| `v7.x` | Supported; first release `v7.0.0` | Not scheduled |
+| `v6.x` | Published, no further releases | When `v7.0.0` is published |
 | `v1.x` to `v5.x` | Published, no further releases | 2026-10-28 |
 
 Only the latest patch of the latest major receives security fixes.
@@ -31,7 +32,7 @@ that lifecycle differs from the public helper's caller-owned pool.
 
 ## Current source and new major releases
 
-Current main is the `/v6` line. Source on main alone does not establish
+Current main is the `/v7` line. Source on main alone does not establish
 publication or security qualification; confirm each version in
 [Releases](https://github.com/faustbrian/go-queue-control-plane/releases).
 

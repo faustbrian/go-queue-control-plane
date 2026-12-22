@@ -19,6 +19,9 @@ Versioning.
   the runner returns. SQL history and checksums are unchanged; a database a v6
   deployment migrated with go-migrations v4 is fully applied under v5. See the
   [v7 migration guide](COMPATIBILITY.md#queue-control-plane-v7-migration).
+- Raise the minimum `github.com/jackc/pgx/v5` to v5.13.0 and the
+  OpenTelemetry modules (`go.opentelemetry.io/otel`, `otel/metric`,
+  `otel/sdk`, `otel/sdk/metric` and `otel/trace`) to v1.48.0.
 - Run CI with this repository's own `scripts/check.sh` and standard tools
   pinned in `tools/go.mod`: `go vet`, race-enabled and `integration`-tagged
   tests, glippy, govulncheck, gosec, gitleaks and apidiff, with PostgreSQL,

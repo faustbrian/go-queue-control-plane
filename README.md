@@ -79,8 +79,7 @@ Apply the embedded schema with a go-migrations v5 runner owned by your
 application, for example:
 
 ```go
-// pool is a dedicated *pgxpool.Pool for the migration job, for example
-// pgxpool.New(ctx, dsn) or Raw() of a go-postgres pool.
+// pool is a dedicated pool for the migration job, e.g. pgxpool.New(ctx, dsn).
 source, err := controlpostgres.MigrationSource()
 if err != nil {
 	return err
@@ -99,7 +98,7 @@ if _, err := runner.Up(ctx); err != nil {
 ```
 
 The runner releases every session it leases before `Up` returns; close the
-pool only after that.
+dedicated pool after `Up` returns.
 
 Then start the API:
 

@@ -21,10 +21,16 @@ follow [`DEPRECATION.md`](DEPRECATION.md).
 
 The current major is `github.com/faustbrian/go-queue-control-plane/v7`. Move all
 control-plane imports together to `/v7`, move go-migrations to `/v5` and
-go-authorization to `/v5` with them. `postgres.MigrationSource()` now returns
-a go-migrations v5 `migrations.Source`, and the server and `authz` options
-take Authorization v5 `acl.Entry` and `authorization.SubjectKind` values; no
-other exported API changes.
+go-authorization to `/v5` with them. These exported APIs now name the v5
+dependency types:
+
+- `postgres.MigrationSource()` returns a go-migrations v5 `migrations.Source`.
+- `authz.DecisionMaker.Decide` takes an Authorization v5
+  `authorization.Request` and returns an `authorization.Decision`, and
+  `authz.New` takes that `DecisionMaker` and an Authorization v5
+  `authorization.SubjectKind`.
+- `server.NewStaticAccess` takes Authorization v5 `acl.Entry` values, and
+  `server.LoadStaticAccess` and `server.LoadStaticAccessFile` build them.
 
 go-migrations v5 drives PostgreSQL through pgx, so build the migration backend
 from a dedicated `*pgxpool.Pool` instead of a `*sql.DB`:
