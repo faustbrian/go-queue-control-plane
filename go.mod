@@ -6,7 +6,7 @@ require (
 	github.com/alicebob/miniredis/v2 v2.39.0
 	github.com/faustbrian/go-authentication/v3 v3.0.0
 	github.com/faustbrian/go-authorization/v5 v5.0.0
-	github.com/faustbrian/go-identifier/v2 v2.1.0
+	github.com/faustbrian/go-identifier/v3 v3.0.0
 	github.com/faustbrian/go-migrations/v5 v5.0.1
 	github.com/faustbrian/go-postgres/v3 v3.0.0
 	github.com/faustbrian/go-queue/v2 v2.0.0

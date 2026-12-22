@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	identifierulid "github.com/faustbrian/go-identifier/v2/ulid"
+	identifierulid "github.com/faustbrian/go-identifier/v3/ulid"
 	gopostgres "github.com/faustbrian/go-postgres/v3"
 	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
 	"github.com/faustbrian/go-queue-control-plane/v7/control"

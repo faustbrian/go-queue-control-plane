@@ -6,6 +6,11 @@ Versioning.
 
 ## Unreleased
 
+### Changed
+
+- Generate ULIDs with `go-identifier/v3` v3.0.0 instead of v2. The public
+  API is unchanged.
+
 ## 7.0.0 - 2026-12-22
 
 ### Changed
