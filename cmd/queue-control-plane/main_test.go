@@ -10,7 +10,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/faustbrian/go-queue-control-plane/v6/server"
+	"github.com/faustbrian/go-queue-control-plane/v7/server"
 )
 
 func TestMainUsesSignalLifecycleAndExitStatus(t *testing.T) {

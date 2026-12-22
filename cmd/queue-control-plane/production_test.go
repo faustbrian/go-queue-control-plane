@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/control"
-	"github.com/faustbrian/go-queue-control-plane/v6/server"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/control"
+	"github.com/faustbrian/go-queue-control-plane/v7/server"
 )
 
 func TestProductionDependenciesUseBoundedImplementations(t *testing.T) {

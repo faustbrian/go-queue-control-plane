@@ -12,9 +12,9 @@ import (
 	"reflect"
 
 	authentication "github.com/faustbrian/go-authentication/v3"
-	authorization "github.com/faustbrian/go-authorization/v4"
-	"github.com/faustbrian/go-authorization/v4/authn"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
+	authorization "github.com/faustbrian/go-authorization/v5"
+	"github.com/faustbrian/go-authorization/v5/authn"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
 )
 
 var (

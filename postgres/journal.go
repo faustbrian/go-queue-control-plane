@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
-	"github.com/faustbrian/go-queue-control-plane/v6/history"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
+	"github.com/faustbrian/go-queue-control-plane/v7/history"
 )
 
 // ErrResultNotTerminal rejects accepted results at the completion boundary.

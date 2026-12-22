@@ -9,7 +9,7 @@ import (
 
 	authentication "github.com/faustbrian/go-authentication/v3"
 	authhttp "github.com/faustbrian/go-authentication/v3/adapters/http"
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
 )
 
 func TestAdministrativeHandlerRejectsInvalidComposition(t *testing.T) {

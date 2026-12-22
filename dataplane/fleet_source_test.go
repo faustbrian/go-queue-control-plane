@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faustbrian/go-queue-control-plane/v6/fleet"
+	"github.com/faustbrian/go-queue-control-plane/v7/fleet"
 	queue "github.com/faustbrian/go-queue/v2/management"
 )
 

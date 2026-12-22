@@ -9,7 +9,7 @@ package postgres
 import (
 	"embed"
 
-	migrations "github.com/faustbrian/go-migrations/v4"
+	migrations "github.com/faustbrian/go-migrations/v5"
 )
 
 // migrationFiles is hand-maintained schema history, not generated output.

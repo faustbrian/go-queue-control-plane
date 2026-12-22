@@ -2,22 +2,23 @@ package postgres
 
 import (
 	"context"
-	"database/sql"
 
-	migrations "github.com/faustbrian/go-migrations/v4"
-	migrationpostgres "github.com/faustbrian/go-migrations/v4/postgres"
+	migrations "github.com/faustbrian/go-migrations/v5"
+	migrationpostgres "github.com/faustbrian/go-migrations/v5/postgres"
 	gopostgres "github.com/faustbrian/go-postgres/v3"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// NewMigrationRunner composes the embedded source with a go-migrations v4
-// runner the way a deploying application does, for database tests only.
-func NewMigrationRunner(database *sql.DB) (*migrations.Runner, error) {
+// NewMigrationRunner composes the embedded source with a go-migrations v5
+// runner over a caller-owned pgx pool the way a deploying application does,
+// for database tests only. The runner releases every session it leases before
+// returning, so the caller can close pool afterwards.
+func NewMigrationRunner(pool *pgxpool.Pool) (*migrations.Runner, error) {
 	source, err := MigrationSource()
 	if err != nil {
 		return nil, err
 	}
-	backend, err := migrationpostgres.New(database)
+	backend, err := migrationpostgres.New(pool)
 	if err != nil {
 		return nil, err
 	}

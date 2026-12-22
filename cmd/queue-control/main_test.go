@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/faustbrian/go-queue-control-plane/v6/apihttp"
-	"github.com/faustbrian/go-queue-control-plane/v6/cli"
+	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
+	"github.com/faustbrian/go-queue-control-plane/v7/cli"
 )
 
 func TestRunBuildsAuthenticatedClientFromEnvironment(t *testing.T) {

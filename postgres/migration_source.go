@@ -6,7 +6,7 @@ import (
 	"io"
 	"io/fs"
 
-	migrations "github.com/faustbrian/go-migrations/v4"
+	migrations "github.com/faustbrian/go-migrations/v5"
 )
 
 // embeddedMigrationSource serves only compiler-owned immutable files. It checks

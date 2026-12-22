@@ -16,7 +16,8 @@ review.
 ## Kubernetes adapter import path
 
 Version 6 removed the deprecated top-level `kubernetes` package. Import
-`github.com/faustbrian/go-queue-control-plane/v6/adapters/kubernetes`, which now
+the current major's `adapters/kubernetes`, such as
+`github.com/faustbrian/go-queue-control-plane/v7/adapters/kubernetes`, which now
 owns the implementation; exported types, constants, error sentinels,
 constructors and behaviour are unchanged. Published v1 to v5 keep the old path
 and receive no further releases.

@@ -7,7 +7,7 @@ import (
 	"time"
 
 	authentication "github.com/faustbrian/go-authentication/v3"
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
 	queue "github.com/faustbrian/go-queue/v2/management"
 )
 

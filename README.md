@@ -3,7 +3,7 @@
 [![CI](https://github.com/faustbrian/go-queue-control-plane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-queue-control-plane/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-queue-control-plane/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
-[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-queue-control-plane/v6.svg)](https://pkg.go.dev/github.com/faustbrian/go-queue-control-plane/v6)
+[![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-queue-control-plane/v7.svg)](https://pkg.go.dev/github.com/faustbrian/go-queue-control-plane/v7)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-queue-control-plane?sort=semver)](https://github.com/faustbrian/go-queue-control-plane/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -29,15 +29,15 @@ also consume durable desired state through the typed client. See
 
 ## Install
 
-The current major is `/v6`. It adopts Authentication v3, Authorization v4 and
-Identifier v2 on top of the v5 Queue v2, PostgreSQL v3, Migrations v4 and
-Telemetry v4 cohort; see the
-[v6 migration guide](COMPATIBILITY.md#queue-control-plane-v6-migration):
+The current major is `/v7`. It moves to Migrations v5 and Authorization v5
+alongside Authentication v3, Identifier v2, Queue v2, PostgreSQL v3 and
+Telemetry v4; see the
+[v7 migration guide](COMPATIBILITY.md#queue-control-plane-v7-migration):
 
 ```sh
-go get github.com/faustbrian/go-queue-control-plane/v6@v6.0.1
-go install github.com/faustbrian/go-queue-control-plane/v6/cmd/queue-control-plane@v6.0.1
-go install github.com/faustbrian/go-queue-control-plane/v6/cmd/queue-control@v6.0.1
+go get github.com/faustbrian/go-queue-control-plane/v7@v7.0.0
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control-plane@v7.0.0
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control@v7.0.0
 ```
 
 Earlier majors remain published at their own module paths but receive no
@@ -75,17 +75,16 @@ Create `/tmp/queue-control-access.json` outside version control:
 }
 ```
 
-Apply the embedded schema with a go-migrations v4 runner owned by your
+Apply the embedded schema with a go-migrations v5 runner owned by your
 application, for example:
 
 ```go
-// database is a *sql.DB opened with sql.Open("pgx", dsn) after importing
-// github.com/jackc/pgx/v5/stdlib.
+// pool is a dedicated pool for the migration job, e.g. pgxpool.New(ctx, dsn).
 source, err := controlpostgres.MigrationSource()
 if err != nil {
 	return err
 }
-backend, err := migrationpostgres.New(database) // go-migrations/v4/postgres
+backend, err := migrationpostgres.New(pool) // go-migrations/v5/postgres
 if err != nil {
 	return err
 }
@@ -97,6 +96,9 @@ if _, err := runner.Up(ctx); err != nil {
 	return err
 }
 ```
+
+The runner releases every session it leases before `Up` returns; close the
+dedicated pool after `Up` returns.
 
 Then start the API:
 

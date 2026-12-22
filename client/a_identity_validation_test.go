@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	controlplane "github.com/faustbrian/go-queue-control-plane/v6"
+	controlplane "github.com/faustbrian/go-queue-control-plane/v7"
 )
 
 func TestClientValidatesTenantIdentityBeforeCreatingReader(t *testing.T) {
