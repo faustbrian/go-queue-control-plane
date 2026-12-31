@@ -35,9 +35,9 @@ Telemetry v4; see the
 [v7 migration guide](COMPATIBILITY.md#queue-control-plane-v7-migration):
 
 ```sh
-go get github.com/faustbrian/go-queue-control-plane/v7@v7.0.1
-go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control-plane@v7.0.1
-go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control@v7.0.1
+go get github.com/faustbrian/go-queue-control-plane/v7@v7.1.0
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control-plane@v7.1.0
+go install github.com/faustbrian/go-queue-control-plane/v7/cmd/queue-control@v7.1.0
 ```
 
 Earlier majors remain published at their own module paths but receive no

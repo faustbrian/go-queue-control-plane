@@ -6,6 +6,8 @@ Versioning.
 
 ## Unreleased
 
+## 7.1.0 - 2026-12-31
+
 ### Added
 
 - Expose `GET /startupz`, `GET /livez` and `GET /readyz` alongside the existing
