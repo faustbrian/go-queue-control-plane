@@ -102,6 +102,12 @@ func TestBuildApplicationComposesPublicHealthAndBoundedCapabilities(t *testing.T
 		t.Fatalf("capabilities = (%d, %v), want (200, %v)", capabilities.Code, response.Capabilities, want)
 	}
 
+	anonymous := httptest.NewRecorder()
+	handler.ServeHTTP(anonymous, httptest.NewRequest(http.MethodGet, "/v1/tenants/tenant-1/workers", nil))
+	if anonymous.Code != http.StatusUnauthorized {
+		t.Fatalf("anonymous workers request = %d, want 401", anonymous.Code)
+	}
+
 	rejectedRequest := httptest.NewRequest(http.MethodGet, "/v1/tenants/tenant-1/workers", nil)
 	rejectedRequest.Header.Set(server.APIKeyIDHeader, "key-1")
 	rejectedRequest.Header.Set(server.APIKeySecretHeader, "wrong-secret")
@@ -111,6 +117,134 @@ func TestBuildApplicationComposesPublicHealthAndBoundedCapabilities(t *testing.T
 		rejected.Header().Get("WWW-Authenticate") != "QueueControlKey" {
 		t.Fatalf("rejected credentials = status %d headers %v", rejected.Code, rejected.Header())
 	}
+}
+
+type applicationReadiness struct {
+	err   error
+	calls int
+}
+
+func (r *applicationReadiness) Ready(context.Context) error {
+	r.calls++
+
+	return r.err
+}
+
+func TestApplicationProbesDoNotSpendAdministrativeQuota(t *testing.T) {
+	t.Parallel()
+
+	t.Run("API", func(t *testing.T) { checkProbeQuota(t, Config{}) })
+	t.Run("console", func(t *testing.T) { checkProbeQuota(t, Config{UIEnabled: true}) })
+}
+
+func checkProbeQuota(t *testing.T, config Config) {
+	t.Helper()
+
+	calls := 0
+	limiter, err := apihttp.NewFixedWindowRateLimiter(1, time.Minute, 1, func() time.Time {
+		calls++
+
+		return time.Unix(1, 0)
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler, err := buildApplication(config, applicationDependencies{
+		Access:      applicationAccess(t),
+		Journal:     &applicationJournal{},
+		Dispatcher:  applicationDispatcher{},
+		RateLimiter: limiter,
+		Workers:     fleet.NewRegistry(1),
+		Telemetry: &apihttp.TelemetryConfig{
+			TracerProvider: tracenoop.NewTracerProvider(),
+			MeterProvider:  metricnoop.NewMeterProvider(),
+		},
+		Meter: metricnoop.NewMeterProvider().Meter("test"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	check := func(method, path string, status int) {
+		t.Helper()
+
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(method, path, nil))
+		if response.Code != status {
+			t.Errorf("%s %s = %d, want %d", method, path, response.Code, status)
+		}
+	}
+	for _, path := range []string{"/startupz", "/livez", "/readyz", "/ui/"} {
+		request := httptest.NewRequest(http.MethodGet, path, nil)
+		request.Header.Set(server.APIKeyIDHeader, "key-1")
+		request.Header.Set(server.APIKeySecretHeader, "wrong-secret")
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != http.StatusUnauthorized {
+			t.Fatalf("bad credentials on %s = %d, want 401", path, response.Code)
+		}
+	}
+
+	check(http.MethodGet, "/version", http.StatusOK)
+	for _, method := range []string{http.MethodGet, http.MethodHead} {
+		for _, path := range []string{"/startupz", "/livez", "/readyz"} {
+			check(method, path, http.StatusOK)
+		}
+	}
+	if calls != 1 {
+		t.Errorf("limiter called %d times, want only the version request", calls)
+	}
+
+	check(http.MethodGet, "/v1/tenants/tenant-1/workers", http.StatusTooManyRequests)
+	check(http.MethodGet, "/health/live", http.StatusTooManyRequests)
+	check(http.MethodGet, "/livez/extra", http.StatusTooManyRequests)
+	check(http.MethodPost, "/readyz", http.StatusTooManyRequests)
+	check(http.MethodGet, "/ui/", http.StatusTooManyRequests)
+}
+
+func TestApplicationProbesSeparateInitializationFromReadiness(t *testing.T) {
+	t.Parallel()
+
+	readiness := &applicationReadiness{err: errors.New("private dependency failure")}
+	handler, err := buildApplication(Config{}, applicationDependencies{
+		Access:      applicationAccess(t),
+		Journal:     &applicationJournal{},
+		Dispatcher:  applicationDispatcher{},
+		RateLimiter: applicationRateLimiter{},
+		Readiness:   readiness,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, path := range []string{"/startupz", "/livez", "/readyz"} {
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(http.MethodPost, path, nil))
+		if response.Code != http.StatusMethodNotAllowed {
+			t.Fatalf("POST %s = %d, want 405", path, response.Code)
+		}
+	}
+
+	check := func(path string, status int, body string) {
+		t.Helper()
+
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
+		if response.Code != status || strings.TrimSpace(response.Body.String()) != body {
+			t.Fatalf("%s = (%d, %s), want (%d, %s)", path, response.Code, response.Body.String(), status, body)
+		}
+	}
+	check("/startupz", http.StatusOK, `{"status":"started"}`)
+	check("/livez", http.StatusOK, `{"status":"live"}`)
+	check("/health/live", http.StatusOK, `{"status":"live"}`)
+	if readiness.calls != 0 {
+		t.Fatal("startup or liveness called readiness")
+	}
+	check("/readyz", http.StatusServiceUnavailable, `{"status":"not_ready"}`)
+	check("/health/ready", http.StatusServiceUnavailable, `{"status":"not_ready"}`)
+	readiness.err = nil
+	check("/readyz", http.StatusOK, `{"status":"ready"}`)
+	check("/health/ready", http.StatusOK, `{"status":"ready"}`)
 }
 
 func TestApplicationNegotiatesEveryCurrentGoQueueCapability(t *testing.T) {

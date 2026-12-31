@@ -16,7 +16,8 @@ var ErrInvalidRateLimitConfiguration = errors.New("apihttp: invalid rate limit c
 
 // NewRateLimitMiddleware creates an authentication-aware admission layer. It
 // must be composed after authentication so stable subjects take precedence
-// over source addresses.
+// over source addresses. When wrapping NewHandler directly, canonical GET
+// and HEAD probes do not consume the administrative quota.
 func NewRateLimitMiddleware(
 	limiter RateLimiter,
 ) (func(http.Handler) http.Handler, error) {
@@ -26,7 +27,13 @@ func NewRateLimitMiddleware(
 	}
 
 	return func(next http.Handler) http.Handler {
+		_, ownsProbes := next.(administrativeAPI)
+
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+			if ownsProbes && canonicalProbe(request) {
+				next.ServeHTTP(writer, request)
+				return
+			}
 			if !limiter.Allow(request.Context(), rateLimitKey(request)) {
 				writer.Header().Set("Retry-After", "1")
 				writeProblem(writer, http.StatusTooManyRequests, "rate_limited")
@@ -37,6 +44,19 @@ func NewRateLimitMiddleware(
 			next.ServeHTTP(writer, request)
 		})
 	}, nil
+}
+
+func canonicalProbe(request *http.Request) bool {
+	if request.Method != http.MethodGet && request.Method != http.MethodHead {
+		return false
+	}
+
+	switch request.URL.EscapedPath() {
+	case "/startupz", "/livez", "/readyz":
+		return true
+	default:
+		return false
+	}
 }
 
 type fixedWindow struct {

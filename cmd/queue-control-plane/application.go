@@ -12,6 +12,7 @@ import (
 	"errors"
 	"net/http"
 	"reflect"
+	"strings"
 	"time"
 
 	"github.com/faustbrian/go-queue-control-plane/v7/apihttp"
@@ -100,27 +101,42 @@ func buildApplication(config Config, dependencies applicationDependencies) (http
 	if err != nil {
 		return nil, err
 	}
-	surface := api
-	if config.UIEnabled {
-		router := http.NewServeMux()
-		router.HandleFunc("GET /ui", func(writer http.ResponseWriter, request *http.Request) {
-			http.Redirect(writer, request, "/ui/", http.StatusTemporaryRedirect)
-		})
-		router.Handle("/ui/", http.StripPrefix("/ui/", controlui.NewHandler()))
-		router.Handle("/", api)
-		surface = router
+	secure := func(surface http.Handler) (http.Handler, error) {
+		return server.NewAdministrativeHandler(
+			surface,
+			dependencies.Access.Extractor,
+			dependencies.Access.Authenticator,
+			dependencies.Access.Challenge,
+			apihttp.SecurityConfig{
+				AllowedOrigins: config.AllowedOrigins,
+				RateLimiter:    dependencies.RateLimiter,
+			},
+		)
+	}
+	administrative, err := secure(api)
+	if err != nil || !config.UIEnabled {
+		return administrative, err
 	}
 
-	return server.NewAdministrativeHandler(
-		surface,
-		dependencies.Access.Extractor,
-		dependencies.Access.Authenticator,
-		dependencies.Access.Challenge,
-		apihttp.SecurityConfig{
-			AllowedOrigins: config.AllowedOrigins,
-			RateLimiter:    dependencies.RateLimiter,
-		},
-	)
+	// Keep the API directly behind admission so the console cannot mask
+	// probe ownership. Both surfaces share authentication and quota.
+	router := http.NewServeMux()
+	router.HandleFunc("GET /ui", func(writer http.ResponseWriter, request *http.Request) {
+		http.Redirect(writer, request, "/ui/", http.StatusTemporaryRedirect)
+	})
+	router.Handle("/ui/", http.StripPrefix("/ui/", controlui.NewHandler()))
+	console, err := secure(router)
+	if err != nil {
+		return nil, err
+	}
+
+	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if request.URL.Path == "/ui" || strings.HasPrefix(request.URL.Path, "/ui/") {
+			console.ServeHTTP(writer, request)
+			return
+		}
+		administrative.ServeHTTP(writer, request)
+	}), nil
 }
 
 func sensitiveAccessAuditor(source apihttp.AuditSource) apihttp.SensitiveAccessAuditor {

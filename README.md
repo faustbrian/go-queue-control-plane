@@ -111,8 +111,9 @@ queue-control-plane
 In another shell, verify the public probes and authenticated CLI:
 
 ```sh
-curl --fail http://localhost:8080/health/live
-curl --fail http://localhost:8080/health/ready
+curl --fail http://localhost:8080/startupz
+curl --fail http://localhost:8080/livez
+curl --fail http://localhost:8080/readyz
 
 export QUEUE_CONTROL_URL=http://localhost:8080
 export QUEUE_CONTROL_KEY_ID=local-cli
