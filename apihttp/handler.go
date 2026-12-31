@@ -335,7 +335,15 @@ type ScaleRequest struct {
 	Replicas uint32 `json:"replicas"`
 }
 
-// NewHandler creates the versioned administrative HTTP handler.
+// Keep probe exemptions local to the routes this package actually owns.
+// A caller-provided handler can serve arbitrary work at the same paths.
+type administrativeAPI struct {
+	http.Handler
+}
+
+// NewHandler creates the versioned administrative HTTP handler. Serve it only
+// after initialization: /startupz reports success as soon as it handles requests.
+// Only /readyz and its /health/ready alias check the configured dependencies.
 func NewHandler(config Config) (http.Handler, error) {
 	if nilInterface(config.Commands) || config.MaxRequestBytes < 0 || config.StaleAfter < 0 ||
 		(config.Workers != nil && nilInterface(config.Workers)) ||
@@ -399,6 +407,9 @@ func NewHandler(config Config) (http.Handler, error) {
 		desiredState:       config.DesiredState,
 	}
 	router := http.NewServeMux()
+	router.HandleFunc("GET /startupz", handler.startup)
+	router.HandleFunc("GET /livez", handler.liveness)
+	router.HandleFunc("GET /readyz", handler.ready)
 	router.HandleFunc("GET /health/live", handler.liveness)
 	router.HandleFunc("GET /health/ready", handler.ready)
 	router.HandleFunc("GET /version", handler.version)
@@ -436,10 +447,10 @@ func NewHandler(config Config) (http.Handler, error) {
 	}
 
 	if config.Telemetry == nil {
-		return router, nil
+		return administrativeAPI{router}, nil
 	}
 
-	return telemetryhttp.NewHandler(router, telemetryhttp.ServerConfig{
+	instrumented, err := telemetryhttp.NewHandler(router, telemetryhttp.ServerConfig{
 		Operation:      "queue_control_plane.http.server",
 		TrustedInbound: config.Telemetry.TrustedInbound,
 		TrustInbound: func(request *http.Request) bool {
@@ -450,6 +461,15 @@ func NewHandler(config Config) (http.Handler, error) {
 		MeterProvider:  config.Telemetry.MeterProvider,
 		Propagator:     config.Telemetry.Propagator,
 	})
+	if err != nil {
+		return nil, err
+	}
+
+	return administrativeAPI{instrumented}, nil
+}
+
+func (h *handler) startup(writer http.ResponseWriter, _ *http.Request) {
+	writeJSON(writer, http.StatusOK, map[string]string{"status": "started"})
 }
 
 func (h *handler) liveness(writer http.ResponseWriter, _ *http.Request) {

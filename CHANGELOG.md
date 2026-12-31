@@ -6,6 +6,13 @@ Versioning.
 
 ## Unreleased
 
+### Added
+
+- Expose `GET /startupz`, `GET /livez` and `GET /readyz` alongside the existing
+  health routes. Only readiness checks external dependencies. The new
+  probes do not spend administrative quota when the administrative handler
+  wraps the API directly.
+
 ## 7.0.1 - 2026-12-22
 
 ### Changed

@@ -21,10 +21,16 @@ never be replayed to a redirected endpoint. Configure the final HTTPS API URL.
 
 | Method and path | Authentication | Response |
 | --- | --- | --- |
-| `GET /health/live` | no | `{"status":"live"}` |
-| `GET /health/ready` | no | `{"status":"ready"}` or HTTP 503 |
+| `GET /startupz` | no | `{"status":"started"}` once the handler serves requests |
+| `GET /livez`, `GET /health/live` | no | `{"status":"live"}` |
+| `GET /readyz`, `GET /health/ready` | no | `{"status":"ready"}` or HTTP 503 with `{"status":"not_ready"}` |
 | `GET /version` | no | version, commit, and UTC build time |
 | `GET /v1/capabilities` | no | enabled API source names |
+
+The administrative handler exempts `GET` and `HEAD` on `/startupz`, `/livez`
+and `/readyz` from its general rate limit when it wraps the API directly.
+Legacy health paths, console routes and unrelated handlers retain the general
+limit. Authentication and browser security middleware still apply.
 
 Capabilities describe server wiring, not backend support for every command.
 The production process reports `commands`, `audit`, `command_results`, and

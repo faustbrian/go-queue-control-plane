@@ -25,6 +25,23 @@ func TestNewRateLimitMiddlewareRejectsMissingLimiter(t *testing.T) {
 	}
 }
 
+func TestRateLimitMiddlewareDoesNotExemptUnrelatedHandlers(t *testing.T) {
+	t.Parallel()
+
+	middleware, err := NewRateLimitMiddleware(&rateLimiterStub{allow: false})
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := middleware(http.NotFoundHandler())
+	for _, path := range []string{"/startupz", "/livez", "/readyz"} {
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
+		if response.Code != http.StatusTooManyRequests {
+			t.Fatalf("GET %s = %d, want 429", path, response.Code)
+		}
+	}
+}
+
 func TestRateLimitMiddlewareUsesPrincipalAndFailsClosed(t *testing.T) {
 	t.Parallel()
 

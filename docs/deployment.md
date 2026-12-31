@@ -289,8 +289,11 @@ short-lived intervention because the autoscaler can reconcile it again.
 
 ## Probes and shutdown
 
-- `/health/live` reports process liveness.
-- `/health/ready` checks PostgreSQL readiness and returns 503 on failure.
+- `/startupz` reports that the initialized handler is serving requests. If
+  startup must wait for PostgreSQL, use `/readyz` for the startup probe.
+- `/livez` (alias `/health/live`) reports process liveness.
+- `/readyz` (alias `/health/ready`) checks PostgreSQL readiness and returns
+  503 on failure. A later outage does not change startup or liveness.
 
 The process handles SIGINT and SIGTERM and uses bounded HTTP shutdown. A
 deployment should stop routing traffic when readiness fails and allow its
