@@ -108,7 +108,7 @@ func TestBuildApplicationComposesPublicHealthAndBoundedCapabilities(t *testing.T
 		t.Fatalf("anonymous workers request = %d, want 401", anonymous.Code)
 	}
 
-	rejectedRequest := httptest.NewRequest(http.MethodGet, "/v1/tenants/tenant-1/workers", nil)
+	rejectedRequest := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/v1/tenants/tenant-1/workers", nil)
 	rejectedRequest.Header.Set(server.APIKeyIDHeader, "key-1")
 	rejectedRequest.Header.Set(server.APIKeySecretHeader, "wrong-secret")
 	rejected := httptest.NewRecorder()
@@ -169,13 +169,13 @@ func checkProbeQuota(t *testing.T, config Config) {
 		t.Helper()
 
 		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, httptest.NewRequest(method, path, nil))
+		handler.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), method, path, nil))
 		if response.Code != status {
 			t.Errorf("%s %s = %d, want %d", method, path, response.Code, status)
 		}
 	}
 	for _, path := range []string{"/startupz", "/livez", "/readyz", "/ui/"} {
-		request := httptest.NewRequest(http.MethodGet, path, nil)
+		request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil)
 		request.Header.Set(server.APIKeyIDHeader, "key-1")
 		request.Header.Set(server.APIKeySecretHeader, "wrong-secret")
 		response := httptest.NewRecorder()
@@ -219,7 +219,7 @@ func TestApplicationProbesSeparateInitializationFromReadiness(t *testing.T) {
 
 	for _, path := range []string{"/startupz", "/livez", "/readyz"} {
 		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, httptest.NewRequest(http.MethodPost, path, nil))
+		handler.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), http.MethodPost, path, nil))
 		if response.Code != http.StatusMethodNotAllowed {
 			t.Fatalf("POST %s = %d, want 405", path, response.Code)
 		}
@@ -229,7 +229,7 @@ func TestApplicationProbesSeparateInitializationFromReadiness(t *testing.T) {
 		t.Helper()
 
 		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
+		handler.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
 		if response.Code != status || strings.TrimSpace(response.Body.String()) != body {
 			t.Fatalf("%s = (%d, %s), want (%d, %s)", path, response.Code, response.Body.String(), status, body)
 		}

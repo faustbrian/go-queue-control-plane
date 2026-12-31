@@ -35,7 +35,7 @@ func TestRateLimitMiddlewareDoesNotExemptUnrelatedHandlers(t *testing.T) {
 	handler := middleware(http.NotFoundHandler())
 	for _, path := range []string{"/startupz", "/livez", "/readyz"} {
 		response := httptest.NewRecorder()
-		handler.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
+		handler.ServeHTTP(response, httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil))
 		if response.Code != http.StatusTooManyRequests {
 			t.Fatalf("GET %s = %d, want 429", path, response.Code)
 		}
